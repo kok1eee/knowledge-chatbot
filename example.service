@@ -1,0 +1,28 @@
+[Unit]
+Description=Knowledge Chatbot - Slack Bot (Claude CLI)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=your-user
+Group=your-user
+WorkingDirectory=/path/to/knowledge-chatbot
+Environment=PYTHONPATH=/path/to/knowledge-chatbot
+Environment=PYTHONUNBUFFERED=1
+# claude CLI にパスを通す
+Environment=PATH=/home/your-user/.local/bin:/usr/local/bin:/usr/bin:/bin
+
+EnvironmentFile=-/path/to/knowledge-chatbot/.env
+
+ExecStart=/path/to/knowledge-chatbot/.venv/bin/python -m src.bot
+
+Restart=always
+RestartSec=10
+
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=knowledge-chatbot
+
+[Install]
+WantedBy=multi-user.target
